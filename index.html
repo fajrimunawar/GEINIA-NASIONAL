@@ -22,6 +22,9 @@
             --border: #e0e0e0;
             --light-gray: #f8f9fa;
             --color-gold: #C5A059;
+            --color-gold-light: #E7C87D;
+            --dark-surface: #0c0d0f;
+            --dark-card: #15171a;
         }
 
         * {
@@ -43,19 +46,25 @@
             overflow-x: hidden;
         }
 
-        /* --- LOADING SCREEN (4.5 DETIK + ORNAMEN BATIK RAPI TANPA SHADOW) --- */
+        body.nav-active {
+            overflow: hidden;
+        }
+
+        /* --- LOADING SCREEN (STABIL & RESPONSIF DI SEMUA LAYAR) --- */
         #preloader {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: 100%;
+            height: 100vh;
+            height: 100dvh;
             background: radial-gradient(circle at center, #141414 0%, #000000 85%);
             z-index: 99999;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            padding: 20px;
+            overflow: hidden;
             transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
         }
 
@@ -65,16 +74,16 @@
             z-index: 2;
             width: 100%;
             max-width: 600px;
-            padding: 0 20px;
+            padding: 0 12px;
         }
 
         .loader-main-text {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.8rem, 6.5vw, 3.2rem);
+            font-size: clamp(1.65rem, 6.2vw, 3.2rem);
             font-weight: 900;
             color: #ffffff;
             text-transform: uppercase;
-            letter-spacing: clamp(1px, 1vw, 4px);
+            letter-spacing: clamp(1px, 0.9vw, 4px);
             line-height: 1.15;
             opacity: 0;
             transform: translateY(20px);
@@ -83,7 +92,7 @@
 
         .loader-sub-text {
             font-family: 'Inter', sans-serif;
-            font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+            font-size: clamp(0.65rem, 2.3vw, 0.95rem);
             font-weight: 600;
             color: var(--color-gold);
             text-transform: uppercase;
@@ -99,7 +108,7 @@
         }
 
         .batik-ornament-box {
-            width: min(420px, 80vw);
+            width: min(420px, 88vw);
             margin: 16px auto 0;
             display: flex;
             justify-content: center;
@@ -111,9 +120,10 @@
 
         .batik-svg {
             width: 100%;
+            max-width: 100%;
             height: auto;
-            overflow: visible;
-            /* Shadow dihapus total agar bersih dan presisi */
+            display: block;
+            overflow: hidden;
             filter: none !important;
         }
 
@@ -148,7 +158,7 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-        /* --- HEADER SECTION (LOGO KIRI & KANAN SEJAJAR SEIMBANG) --- */
+        /* --- HEADER SECTION (TIDAK DIUBAH UNTUK PC/LAPTOP) --- */
         .header-container {
             display: grid;
             grid-template-columns: 110px minmax(0, 1fr) 110px;
@@ -157,6 +167,7 @@
             gap: 16px;
             max-width: 1380px;
             margin: 0 auto;
+            width: 100%;
         }
 
         .logo-kiri {
@@ -173,7 +184,6 @@
             justify-content: flex-end;
         }
 
-        /* Ukuran kedua logo disetarakan agar seimbang proporsional */
         .logo-kiri img, .logo-kanan img { 
             width: 95px; 
             height: 95px;
@@ -214,13 +224,20 @@
             text-align: center;
         }
 
-        /* --- NAVIGASI --- */
+        /* --- NAVIGASI DESKTOP (100% TETAP ASLI) --- */
         nav {
             border-bottom: 2px solid var(--navy);
             background: #fff;
             position: sticky;
             top: 0;
             z-index: 1000;
+        }
+
+        .mobile-bar-label,
+        .mobile-drawer-header,
+        .nav-index,
+        .nav-chevron {
+            display: none;
         }
 
         .nav-inner {
@@ -302,21 +319,8 @@
         
         .hamburger {
             display: none;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
             cursor: pointer;
             z-index: 1001;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 25px;
-            height: 3px;
-            background-color: var(--navy);
-            margin: 5px 0;
-            transition: 0.3s;
         }
 
         .content-area { flex: 1 0 auto; }
@@ -430,102 +434,319 @@
 
         .social-links a img.custom-icon { width: 22px; height: 22px; object-fit: contain; }
 
+        /* =========================================================
+           KHUSUS LAYAR KECIL / HP (DESAIN BARU BERWIBAWA & RAPI)
+           ========================================================= */
         @media (max-width: 1100px) {
-            .content-area { flex: 0 0 auto; }
-            nav { position: sticky; }
+            .content-area { flex: 1 0 auto; }
+
             .header-container {
-                grid-template-columns: 80px minmax(0, 1fr) 80px;
-                gap: 12px;
-                padding: 10px 16px;
+                grid-template-columns: 70px minmax(0, 1fr) 70px;
+                gap: 10px;
+                padding: 12px 16px;
             }
-            .logo-kiri img, .logo-kanan img { width: 75px; height: 75px; max-height: 75px; }
-            .main-title { font-size: clamp(1.5rem, 4vw, 2.5rem); }
-            .tagline { font-size: clamp(0.5rem, 0.9vw, 0.68rem); }
-            nav { min-height: 48px; }
+            .logo-kiri img, .logo-kanan img { width: 64px; height: 64px; max-height: 64px; }
+            .main-title { font-size: clamp(1.3rem, 4.2vw, 2.2rem); letter-spacing: 1px; }
+            .tagline { font-size: clamp(0.48rem, 1.4vw, 0.65rem); line-height: 1.4; }
+
+            /* Bar Navigasi Mobile yang Rapi & Sejajar */
+            nav {
+                position: sticky;
+                top: 0;
+                min-height: 54px;
+                background: #0c0d0f;
+                border-top: 1px solid rgba(197, 160, 89, 0.35);
+                border-bottom: 2px solid var(--color-gold);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 16px;
+                z-index: 1000;
+            }
+
+            .mobile-bar-label {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--color-gold);
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .mobile-bar-label::before {
+                content: '';
+                width: 6px;
+                height: 6px;
+                background: var(--color-gold);
+                transform: rotate(45deg);
+                display: inline-block;
+            }
+
+            /* Tombol Garis 3 (Hamburger) Presisi & Elegan */
             .hamburger {
                 display: flex;
-                top: 0;
-                right: 20px;
-                width: 48px;
-                height: 46px;
-                padding: 6px;
-                border: 0;
-                background: transparent;
+                position: relative;
+                width: 42px;
+                height: 40px;
+                padding: 0;
+                border: 1px solid rgba(197, 160, 89, 0.45);
+                border-radius: 6px;
+                background: rgba(197, 160, 89, 0.08);
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
+                gap: 5px;
+                transition: all 0.25s ease;
+                z-index: 1205;
             }
+
+            .hamburger span {
+                display: block;
+                height: 2px;
+                background-color: var(--color-gold-light);
+                border-radius: 2px;
+                transition: transform 0.3s ease, opacity 0.2s ease, width 0.3s ease;
+            }
+
+            .hamburger span:nth-child(1) { width: 20px; }
+            .hamburger span:nth-child(2) { width: 14px; align-self: flex-end; margin-right: 10px; }
+            .hamburger span:nth-child(3) { width: 20px; }
+
+            body.nav-active .hamburger {
+                background: var(--color-gold);
+                border-color: var(--color-gold);
+            }
+            body.nav-active .hamburger span {
+                background-color: #0c0d0f;
+                width: 20px;
+                margin-right: 0;
+                align-self: center;
+            }
+            body.nav-active .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+            body.nav-active .hamburger span:nth-child(2) { opacity: 0; }
+            body.nav-active .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+            /* Drawer Menu Utama (Gelap, Berwibawa, Beraksen Emas) */
             .nav-inner {
                 position: fixed;
                 left: 0;
                 top: 0;
-                width: min(82vw, 320px);
+                width: min(86vw, 340px);
                 height: 100vh;
                 height: 100dvh;
-                background-color: white;
+                background: linear-gradient(180deg, #0b0c0e 0%, #121418 100%);
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-start;
-                align-items: flex-start;
+                align-items: stretch;
                 gap: 0;
-                padding: 64px 0 0 0;
+                padding: 0 0 36px 0;
                 transform: translateX(-105%);
-                transition: transform 0.3s ease;
-                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+                box-shadow: 12px 0 40px rgba(0, 0, 0, 0.55);
+                border-right: 1.5px solid rgba(197, 160, 89, 0.35);
                 overflow-x: hidden;
                 overflow-y: auto;
-                z-index: 1000;
+                z-index: 1200;
             }
+
             body.nav-active .nav-inner { transform: translateX(0); }
-            .nav-item { width: 100%; border-bottom: 1px solid var(--border); }
+
+            /* Header Identitas di dalam Drawer */
+            .mobile-drawer-header {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 20px 18px 16px;
+                background: rgba(197, 160, 89, 0.06);
+                border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+                margin-bottom: 8px;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                backdrop-filter: blur(8px);
+            }
+
+            .mobile-drawer-header img {
+                width: 42px;
+                height: 42px;
+                object-fit: contain;
+                flex-shrink: 0;
+            }
+
+            .mobile-drawer-title {
+                display: flex;
+                flex-direction: column;
+                text-align: left;
+            }
+
+            .mobile-drawer-title strong {
+                font-family: 'Playfair Display', serif;
+                color: #ffffff;
+                font-size: 1.05rem;
+                letter-spacing: 0.8px;
+                line-height: 1.2;
+            }
+
+            .mobile-drawer-title span {
+                color: var(--color-gold);
+                font-size: 0.6rem;
+                font-weight: 600;
+                letter-spacing: 1.6px;
+                text-transform: uppercase;
+                margin-top: 2px;
+            }
+
+            /* Item Menu Utama */
+            .nav-item {
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                padding: 0 12px;
+            }
+
             .nav-link,
             .nav-item:first-child .nav-link,
             .nav-item:last-child .nav-link {
-                padding: 15px 25px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 12px;
+                padding: 14px 10px;
                 width: 100%;
                 text-align: left;
                 white-space: normal;
+                color: #e9ecef;
+                font-size: 0.82rem;
+                font-weight: 600;
+                letter-spacing: 0.6px;
+                border-radius: 6px;
+                margin: 3px 0;
+                transition: all 0.25s ease;
             }
+
+            .nav-index {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.66rem;
+                font-weight: 700;
+                color: var(--color-gold);
+                background: rgba(197, 160, 89, 0.12);
+                border: 1px solid rgba(197, 160, 89, 0.28);
+                border-radius: 4px;
+                min-width: 26px;
+                height: 22px;
+                flex-shrink: 0;
+                letter-spacing: 0.5px;
+            }
+
+            .nav-chevron {
+                display: inline-flex;
+                margin-left: auto;
+                color: rgba(197, 160, 89, 0.7);
+                font-size: 0.75rem;
+                transition: transform 0.3s ease, color 0.3s ease;
+            }
+
+            .nav-item.dropdown-active > .nav-link {
+                background: rgba(197, 160, 89, 0.12);
+                color: var(--color-gold-light);
+            }
+
+            .nav-item.dropdown-active > .nav-link .nav-index {
+                background: var(--color-gold);
+                color: #0c0d0f;
+            }
+
+            .nav-item.dropdown-active > .nav-link .nav-chevron {
+                transform: rotate(180deg);
+                color: var(--color-gold-light);
+            }
+
+            /* Sub-Menu / Dropdown Mobile (Desain Panel Bergaris Emas) */
             .dropdown {
                 position: static;
-                background-color: #fff;
+                background: #14171c;
+                border: none;
+                border-left: 2px solid var(--color-gold);
+                border-radius: 0 8px 8px 0;
+                margin: 0 4px 0 22px;
+                width: auto;
+                min-width: 0;
+                max-width: none;
+                box-shadow: none;
                 opacity: 1;
                 visibility: visible;
                 transform: none;
-                box-shadow: none;
-                width: 100%;
-                max-width: 100%;
                 max-height: 0;
                 overflow: hidden;
-                transition: max-height 0.3s ease;
+                transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 0.3s ease;
                 right: auto;
                 left: auto;
             }
-            .nav-item.dropdown-active > .dropdown { max-height: 70vh; overflow-y: auto; }
-            .dropdown a { padding-left: 40px; background-color: #fff; }
-            .dropdown a:hover { background-color: #f3f1eb; }
+
+            .nav-item.dropdown-active > .dropdown {
+                max-height: 600px;
+                margin-bottom: 12px;
+            }
+
+            .dropdown a {
+                position: relative;
+                display: flex;
+                align-items: center;
+                padding: 11px 14px 11px 22px;
+                color: #cbd2d9;
+                font-size: 0.8rem;
+                font-weight: 400;
+                line-height: 1.4;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                transition: all 0.2s ease;
+            }
+
+            .dropdown a::before {
+                content: '';
+                position: absolute;
+                left: 10px;
+                width: 4px;
+                height: 4px;
+                background: var(--color-gold);
+                transform: rotate(45deg);
+                opacity: 0.65;
+            }
+
+            .dropdown a:last-child { border-bottom: none; }
+
+            .dropdown a:hover,
+            .dropdown a:active {
+                background: rgba(197, 160, 89, 0.12);
+                color: var(--color-gold-light);
+                padding-left: 26px;
+            }
+
+            /* Overlay gelap saat menu terbuka */
             body::after {
                 content: '';
                 position: fixed;
                 inset: 0;
-                background: rgba(0,0,0,0.5);
+                background: rgba(0, 0, 0, 0.65);
+                backdrop-filter: blur(2px);
                 z-index: 998;
                 opacity: 0;
                 visibility: hidden;
-                transition: opacity 0.3s;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
             }
             body.nav-active::after { opacity: 1; visibility: visible; }
-            body.nav-active .hamburger span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
-            body.nav-active .hamburger span:nth-child(2) { opacity: 0; }
-            body.nav-active .hamburger span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+
             .footer-wrapper { grid-template-columns: minmax(0, 1fr); gap: 32px; }
         }
 
         @media (max-width: 420px) {
-            .header-container { grid-template-columns: 65px minmax(0, 1fr) 65px; gap: 8px; padding-inline: 10px; }
-            .logo-kiri img, .logo-kanan img { width: 60px; height: 60px; max-height: 60px; }
-            .main-title { font-size: clamp(1.1rem, 4.5vw, 1.4rem); letter-spacing: 0.5px; }
-            .tagline { font-size: 0.48rem; letter-spacing: 0.8px; }
+            .header-container { grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 8px; padding: 10px; }
+            .logo-kiri img, .logo-kanan img { width: 52px; height: 52px; max-height: 52px; }
+            .main-title { font-size: clamp(1.1rem, 4.6vw, 1.38rem); letter-spacing: 0.5px; }
+            .tagline { font-size: 0.46rem; letter-spacing: 0.7px; }
         }
     </style>
 </head>
@@ -620,13 +841,25 @@
     </header>
 
     <nav>
+        <div class="mobile-bar-label">Menu Navigasi</div>
         <button class="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
+
         <div class="nav-inner">
-            <div class="nav-item"><a href="index.html" class="nav-link">Beranda</a></div>
+            <div class="mobile-drawer-header">
+                <img src="WhatsApp_Image_2026-11-02_at_11.33.19-removebg-preview.png" alt="Logo GEINIA">
+                <div class="mobile-drawer-title">
+                    <strong>GEINIA NASIONAL</strong>
+                    <span>Direktori Portal Utama</span>
+                </div>
+            </div>
+
             <div class="nav-item">
-                <a class="nav-link">Tentang GEINIA</a>
+                <a href="index.html" class="nav-link"><span class="nav-index">01</span>Beranda</a>
+            </div>
+            <div class="nav-item">
+                <a class="nav-link"><span class="nav-index">02</span>Tentang GEINIA<i class="fa-solid fa-chevron-down nav-chevron"></i></a>
                 <div class="dropdown">
                     <a href="sejarah.html">Sejarah dan Latar Belakang</a>
                     <a href="filosofi.html">Filosofi dan Landasan Konseptual</a>
@@ -637,7 +870,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a class="nav-link">Struktur & Sistem</a>
+                <a class="nav-link"><span class="nav-index">03</span>Struktur & Sistem<i class="fa-solid fa-chevron-down nav-chevron"></i></a>
                 <div class="dropdown">
                     <a href="struktur-organisasi.html">Gambaran Struktur Organisasi</a>
                     <a href="pilar-utama.html">Dua Pilar Utama</a>
@@ -648,7 +881,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a class="nav-link">Kerangka Strategis</a>
+                <a class="nav-link"><span class="nav-index">04</span>Kerangka Strategis<i class="fa-solid fa-chevron-down nav-chevron"></i></a>
                 <div class="dropdown">
                     <a href="grand-strategy.html">Grand Strategy</a>
                     <a href="roadmap.html">Roadmap Pengembangan</a>
@@ -658,7 +891,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a class="nav-link">Program & Inisiatif</a>
+                <a class="nav-link"><span class="nav-index">05</span>Program & Inisiatif<i class="fa-solid fa-chevron-down nav-chevron"></i></a>
                 <div class="dropdown">
                     <a href="program-sistem.html">Pengembangan Sistem</a>
                     <a href="program-lembaga.html">Penguatan Kelembagaan</a>
@@ -668,7 +901,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a class="nav-link">Tata Kelola</a>
+                <a class="nav-link"><span class="nav-index">06</span>Tata Kelola<i class="fa-solid fa-chevron-down nav-chevron"></i></a>
                 <div class="dropdown">
                     <a href="governance-akuntabilitas.html">Prinsip Akuntabilitas</a>
                     <a href="governance-transparansi.html">Transparansi dan Pengawasan</a>
@@ -678,7 +911,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a class="nav-link">Informasi</a>
+                <a class="nav-link"><span class="nav-index">07</span>Informasi<i class="fa-solid fa-chevron-down nav-chevron"></i></a>
                 <div class="dropdown">
                     <a href="info-pernyataan.html">Pernyataan Resmi</a>
                     <a href="info-dokumentasi.html">Dokumentasi Kegiatan</a>
@@ -688,7 +921,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a class="nav-link">Kemitraan</a>
+                <a class="nav-link"><span class="nav-index">08</span>Kemitraan<i class="fa-solid fa-chevron-down nav-chevron"></i></a>
                 <div class="dropdown">
                     <a href="mitra-prinsip.html">Prinsip Kerja Sama</a>
                     <a href="mitra-model.html">Model Kemitraan</a>
@@ -697,7 +930,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a class="nav-link">Kontak</a>
+                <a class="nav-link"><span class="nav-index">09</span>Kontak<i class="fa-solid fa-chevron-down nav-chevron"></i></a>
                 <div class="dropdown">
                     <a href="kontak-kami.html">Hubungi Kami</a>
                     <a href="kontak-alamat.html">Alamat dan Informasi Resmi</a>
@@ -764,16 +997,28 @@
     </footer>
 
     <script>
+        // Preloader aman & tidak pernah macet
         const preloader = document.getElementById('preloader');
         const hidePreloader = () => {
+            if (!preloader || preloader.dataset.hidden === 'true') return;
+            preloader.dataset.hidden = 'true';
             preloader.style.opacity = '0';
             preloader.style.visibility = 'hidden';
+            window.setTimeout(() => { preloader.style.display = 'none'; }, 650);
         };
         window.setTimeout(hidePreloader, 4500);
+        window.addEventListener('error', () => { window.setTimeout(hidePreloader, 1200); });
 
+        // Kontrol Menu Mobile
         const hamburger = document.querySelector('.hamburger');
         const body = document.body;
-        hamburger.addEventListener('click', () => {
+        const closeMenu = () => {
+            body.classList.remove('nav-active');
+            hamburger.setAttribute('aria-expanded', 'false');
+        };
+
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
             const isOpen = body.classList.toggle('nav-active');
             hamburger.setAttribute('aria-expanded', String(isOpen));
         });
@@ -784,8 +1029,11 @@
             if (item.querySelector('.dropdown')) {
                 navLink.addEventListener('click', (e) => {
                     e.preventDefault();
+                    e.stopPropagation();
                     const activeItem = document.querySelector('.nav-item.dropdown-active');
-                    if (activeItem && activeItem !== item) { activeItem.classList.remove('dropdown-active'); }
+                    if (activeItem && activeItem !== item) {
+                        activeItem.classList.remove('dropdown-active');
+                    }
                     item.classList.toggle('dropdown-active');
                 });
             }
@@ -798,8 +1046,7 @@
             if (body.classList.contains('nav-active')
                 && !e.target.closest('.nav-inner')
                 && !e.target.closest('.hamburger')) {
-                body.classList.remove('nav-active');
-                hamburger.setAttribute('aria-expanded', 'false');
+                closeMenu();
             }
         });
 
