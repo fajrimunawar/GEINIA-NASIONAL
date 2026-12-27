@@ -235,6 +235,7 @@
 
         .mobile-bar-label,
         .mobile-drawer-header,
+        .mobile-drawer-close,
         .nav-index,
         .nav-chevron {
             display: none;
@@ -449,7 +450,7 @@
             .main-title { font-size: clamp(1.3rem, 4.2vw, 2.2rem); letter-spacing: 1px; }
             .tagline { font-size: clamp(0.48rem, 1.4vw, 0.65rem); line-height: 1.4; }
 
-            /* Bar Navigasi Mobile yang Rapi & Sejajar */
+            /* Bar Navigasi Mobile */
             nav {
                 position: sticky;
                 top: 0;
@@ -484,7 +485,7 @@
                 display: inline-block;
             }
 
-            /* Tombol Garis 3 (Hamburger) Presisi & Elegan */
+            /* Tombol Garis 3 (Hamburger) */
             .hamburger {
                 display: flex;
                 position: relative;
@@ -498,8 +499,8 @@
                 align-items: center;
                 justify-content: center;
                 gap: 5px;
-                transition: all 0.25s ease;
-                z-index: 1205;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+                z-index: 1005;
             }
 
             .hamburger span {
@@ -507,28 +508,22 @@
                 height: 2px;
                 background-color: var(--color-gold-light);
                 border-radius: 2px;
-                transition: transform 0.3s ease, opacity 0.2s ease, width 0.3s ease;
+                transition: all 0.25s ease;
             }
 
             .hamburger span:nth-child(1) { width: 20px; }
             .hamburger span:nth-child(2) { width: 14px; align-self: flex-end; margin-right: 10px; }
             .hamburger span:nth-child(3) { width: 20px; }
 
+            /* Sembunyikan hamburger luar saat menu terbuka agar tidak dobel/berantakan */
             body.nav-active .hamburger {
-                background: var(--color-gold);
-                border-color: var(--color-gold);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: scale(0.85);
             }
-            body.nav-active .hamburger span {
-                background-color: #0c0d0f;
-                width: 20px;
-                margin-right: 0;
-                align-self: center;
-            }
-            body.nav-active .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-            body.nav-active .hamburger span:nth-child(2) { opacity: 0; }
-            body.nav-active .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-            /* Drawer Menu Utama (Gelap, Berwibawa, Beraksen Emas) */
+            /* Drawer Menu Utama */
             .nav-inner {
                 position: fixed;
                 left: 0;
@@ -554,24 +549,23 @@
 
             body.nav-active .nav-inner { transform: translateX(0); }
 
-            /* Header Identitas di dalam Drawer */
+            /* Header Identitas + Tombol X Rapi di Pojok Kanan Dalam */
             .mobile-drawer-header {
                 display: flex;
                 align-items: center;
                 gap: 12px;
-                padding: 20px 18px 16px;
-                background: rgba(197, 160, 89, 0.06);
-                border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+                padding: 18px 14px 16px 18px;
+                background: #121316;
+                border-bottom: 1px solid rgba(197, 160, 89, 0.28);
                 margin-bottom: 8px;
                 position: sticky;
                 top: 0;
                 z-index: 10;
-                backdrop-filter: blur(8px);
             }
 
             .mobile-drawer-header img {
-                width: 42px;
-                height: 42px;
+                width: 40px;
+                height: 40px;
                 object-fit: contain;
                 flex-shrink: 0;
             }
@@ -580,23 +574,53 @@
                 display: flex;
                 flex-direction: column;
                 text-align: left;
+                min-width: 0;
+                flex: 1;
             }
 
             .mobile-drawer-title strong {
                 font-family: 'Playfair Display', serif;
                 color: #ffffff;
-                font-size: 1.05rem;
+                font-size: 1rem;
                 letter-spacing: 0.8px;
                 line-height: 1.2;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
             .mobile-drawer-title span {
                 color: var(--color-gold);
-                font-size: 0.6rem;
+                font-size: 0.58rem;
                 font-weight: 600;
-                letter-spacing: 1.6px;
+                letter-spacing: 1.5px;
                 text-transform: uppercase;
                 margin-top: 2px;
+            }
+
+            /* Tombol X Elegan & Presisi di dalam Header Drawer */
+            .mobile-drawer-close {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                border-radius: 6px;
+                border: 1px solid rgba(197, 160, 89, 0.45);
+                background: rgba(197, 160, 89, 0.1);
+                color: var(--color-gold-light);
+                font-size: 1rem;
+                cursor: pointer;
+                flex-shrink: 0;
+                transition: all 0.25s ease;
+            }
+
+            .mobile-drawer-close:hover,
+            .mobile-drawer-close:active {
+                background: var(--color-gold);
+                color: #0c0d0f;
+                border-color: var(--color-gold);
+                transform: rotate(90deg);
             }
 
             /* Item Menu Utama */
@@ -665,7 +689,7 @@
                 color: var(--color-gold-light);
             }
 
-            /* Sub-Menu / Dropdown Mobile (Desain Panel Bergaris Emas) */
+            /* Sub-Menu / Dropdown Mobile */
             .dropdown {
                 position: static;
                 background: #14171c;
@@ -853,6 +877,9 @@
                     <strong>GEINIA NASIONAL</strong>
                     <span>Direktori Portal Utama</span>
                 </div>
+                <button class="mobile-drawer-close" type="button" aria-label="Tutup menu navigasi">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
 
             <div class="nav-item">
@@ -1011,7 +1038,9 @@
 
         // Kontrol Menu Mobile
         const hamburger = document.querySelector('.hamburger');
+        const drawerClose = document.querySelector('.mobile-drawer-close');
         const body = document.body;
+
         const closeMenu = () => {
             body.classList.remove('nav-active');
             hamburger.setAttribute('aria-expanded', 'false');
@@ -1022,6 +1051,13 @@
             const isOpen = body.classList.toggle('nav-active');
             hamburger.setAttribute('aria-expanded', String(isOpen));
         });
+
+        if (drawerClose) {
+            drawerClose.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeMenu();
+            });
+        }
 
         const navItems = document.querySelectorAll('.nav-item');
         navItems.forEach(item => {
